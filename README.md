@@ -243,6 +243,9 @@ Waitress server; **Python does not need to be installed separately**.
 The installed executable is `NR PDF Workshop.exe`. Use the red Exit icon next to
 the gear icon or close the desktop window to stop the local server. Stopping
 and restarting the application opens it on a newly assigned local port.
+The window opens maximized on first use; subsequent launches restore its last
+size and maximized state. These settings are saved in `window-state.json` under
+`%LOCALAPPDATA%\NR PDF Workshop`.
 
 The application stores generated output under Windows **Local AppData**:
 

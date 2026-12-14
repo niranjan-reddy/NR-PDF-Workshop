@@ -134,7 +134,11 @@ def create_app(test_config=None):
     def shutdown():
         def terminate():
             time.sleep(0.25)
-            os._exit(0)
+            close_window = app.config.get("DESKTOP_SHUTDOWN")
+            if close_window:
+                close_window()
+            else:
+                os._exit(0)
 
         if app.config.get("DESKTOP_MODE") and not app.config.get("TESTING"):
             threading.Thread(target=terminate, daemon=True).start()
