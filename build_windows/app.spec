@@ -1,8 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_all
 
 project = Path(SPECPATH).parent
+webview_datas, webview_binaries, webview_hiddenimports = collect_all('webview')
 
 block_cipher = None
 
@@ -10,13 +12,13 @@ block_cipher = None
 a = Analysis(
     [str(project / 'build_windows' / 'launcher.py')],
     pathex=[str(project)],
-    binaries=[],
+    binaries=webview_binaries,
     datas=[
         (str(project / 'templates'), 'templates'),
         (str(project / 'static'), 'static'),
         (str(project / 'VERSION'), '.'),
-    ],
-    hiddenimports=['pythoncom', 'pywintypes', 'win32com.client', 'endesive.pdf.cms', 'cryptography.hazmat.bindings._rust'],
+    ] + webview_datas,
+    hiddenimports=['pythoncom', 'pywintypes', 'win32com.client', 'endesive.pdf.cms', 'cryptography.hazmat.bindings._rust'] + webview_hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -39,7 +41,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=True,
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

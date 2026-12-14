@@ -1,3 +1,5 @@
+param([string]$Python = 'python')
+
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 
@@ -6,9 +8,12 @@ if ($version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Invalid semantic version in VERSION: $version"
 }
 Write-Host "Building NR PDF Workshop $version..."
-python -m pip install -r requirements.txt pyinstaller
-python -m PyInstaller --noconfirm --clean build_windows\app.spec
-python -m PyInstaller --noconfirm --clean --onefile --windowed --icon build_windows\app-icon.ico --name 'Uninstall NR PDF Workshop' build_windows\uninstaller.py
+& $Python -m pip install -r requirements.txt pyinstaller
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+& $Python -m PyInstaller --noconfirm --clean build_windows\app.spec
+if ($LASTEXITCODE -ne 0) { throw 'Application bundle build failed.' }
+& $Python -m PyInstaller --noconfirm --clean --onefile --windowed --icon build_windows\app-icon.ico --name 'Uninstall NR PDF Workshop' build_windows\uninstaller.py
+if ($LASTEXITCODE -ne 0) { throw 'Uninstaller build failed.' }
 
 if (-not (Test-Path 'dist\NR PDF Workshop')) {
     throw 'PyInstaller did not create dist\NR PDF Workshop.'
@@ -29,5 +34,6 @@ if (-not $iscc) {
 
 New-Item -ItemType Directory -Force dist\installer | Out-Null
 & $iscc "/DMyAppVersion=$version" 'build_windows\setup.iss'
+if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
 
 Get-ChildItem dist\installer\*.exe | Select-Object Name, Length, FullName

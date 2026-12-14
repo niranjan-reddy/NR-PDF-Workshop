@@ -16,7 +16,7 @@ encrypting, and analyzing PDF documents. It now includes a permanent, cross-vers
 Profile, protected-PDF workflow, desktop Exit control, and cache-preserving Windows
 installer and uninstaller behavior.
 
-The responsive browser interface supports uploads, processing indicators, readable validation
+The responsive desktop interface supports uploads, processing indicators, readable validation
 errors, and direct downloads. No Node.js, database, external PDF API, or frontend
 build step is required.
 
@@ -86,12 +86,15 @@ build step is required.
 - A user-interactive Windows session for Office automation. Microsoft Office
   COM automation is not recommended for unattended server/service processes;
   image conversion does not require Office.
-- A current web browser with JavaScript enabled.
+- Microsoft Edge WebView2 Runtime for the Windows desktop application.
 - Disk space for generated PDFs and ZIPs; RAM appropriate to the documents.
 - Internet access to install dependencies initially. The app itself does not
   need internet access.
 
-## Recent release highlights (2.1.3)
+## Recent release highlights (3.0.0)
+
+- The Windows launcher opens the workshop in a desktop window using pywebview,
+  rather than opening the default browser. Closing the window stops the server.
 
 - A tabbed workspace separates **Split PDF**, **Merge PDFs**, **Convert to PDF**,
   **Analyze / Compress PDFs**, and **Sign / Encrypt PDFs**.
@@ -152,8 +155,7 @@ cleanup removes generated downloads according to the normal expiry policy.
 ### Exit the desktop application
 
 A red power/Exit icon appears beside the gear User Profile icon. Confirming Exit
-stops the local Waitress server, replaces the page with a stopped confirmation,
-and attempts to close the browser tab. Local profile, master password, signing
+stops the local Waitress server and closes the desktop window. Local profile, master password, signing
 history, cache, and generated files remain untouched.
 
 ### Encrypt PDFs
@@ -228,7 +230,7 @@ A complete Windows installer is available for 64-bit Windows 10 and 11. The
 installer bundles the Python runtime, application dependencies, templates, and
 Waitress server; **Python does not need to be installed separately**.
 
-1. Run `dist/installer/NR-PDF-Workshop-Setup-2.2.0.exe`.
+1. Run `dist/installer/NR-PDF-Workshop-Setup-3.0.0.exe`.
 2. On the Welcome and license pages, review the application details.
 3. Choose the installation location. The wizard supports per-user or elevated
    installation when Windows administrator access is available.
@@ -236,12 +238,10 @@ Waitress server; **Python does not need to be installed separately**.
    optional Quick Launch shortcut, and whether to launch the application after
    installation. The Start Menu shortcut is selected by default.
 5. Finish the installation. The desktop/start-menu launcher starts a server only
-   on `127.0.0.1` and opens the application in the default browser.
+   on `127.0.0.1` and opens the application in its own desktop window.
 
 The installed executable is `NR PDF Workshop.exe`. Use the red Exit icon next to
-the gear icon for normal desktop shutdown: it stops the local server and closes
-browser state. Closing only the browser tab does not necessarily stop the server;
-use the Exit icon or Task Manager to end `NR PDF Workshop.exe` if needed. Stopping
+the gear icon or close the desktop window to stop the local server. Stopping
 and restarting the application opens it on a newly assigned local port.
 
 The application stores generated output under Windows **Local AppData**:
@@ -294,7 +294,7 @@ Office.
 ### Release versioning
 
 The root `VERSION` file is the single source of the application and installer
-version. The current release is `2.2.0`:
+version. The current release is `3.0.0`:
 
 - **Major** increment: breaking changes or a new incompatible application release.
 - **Minor** increment: backward-compatible features, such as tabs, compression, signing, or uninstall enhancements.
@@ -303,7 +303,7 @@ version. The current release is `2.2.0`:
 Bump the version before building:
 
 ```powershell
-python bump_version.py minor   # 2.2.0 -> 2.3.0
+python bump_version.py minor   # 3.0.0 -> 3.1.0
 python bump_version.py patch   # 1.2.0 -> 1.2.1
 python bump_version.py major   # 1.2.1 -> 2.0.0
 ```
@@ -328,13 +328,13 @@ python -m pip install -r requirements.txt pyinstaller
 Build output is written to:
 
 - `dist/NR PDF Workshop/` - standalone on-disk application bundle
-- `dist/installer/NR-PDF-Workshop-Setup-2.2.0.exe` - installable wizard
+- `dist/installer/NR-PDF-Workshop-Setup-3.0.0.exe` - installable wizard
 
 If Inno Setup is installed in another location, set `ISCC` to the full path of
 `ISCC.exe` before running the build script. The installer is generated from
 `build_windows/setup.iss`; the PyInstaller bundle is generated from
 `build_windows/app.spec`, and `build_windows/launcher.py` starts the local
-server and browser.
+server and desktop window.
 
 ## Quick start on Windows (PowerShell)
 
@@ -542,6 +542,7 @@ Microsoft Office automation.
 - **pywin32:** Windows COM integration for Office document conversion.
 - **Microsoft Office:** installed desktop application required for document-to-PDF.
 - **Waitress:** a Windows-compatible WSGI server for non-development use.
+- **pywebview:** the Windows desktop window and WebView2 integration.
 - **cryptography:** loads PFX/PKCS#12 and PEM certificate/private-key material.
 - **Endesive:** creates standards-compatible CMS digital PDF signatures.
 

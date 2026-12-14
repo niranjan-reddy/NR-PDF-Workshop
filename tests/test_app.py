@@ -246,9 +246,9 @@ class AppTests(unittest.TestCase):
         self.assertIn(b'id="sign-title"', response.data)
         self.assertIn(b'app-version', response.data)
         self.assertIn(b'id="exit-app"', response.data)
-        self.assertIn(b'v2.2.0', response.data)
+        self.assertIn(b'v3.0.0', response.data)
         version = self.client.get("/api/version")
-        self.assertEqual(version.get_json()["version"], "2.2.0")
+        self.assertEqual(version.get_json()["version"], "3.0.0")
         self.assertGreater(response.data.index(b'id="analyze-title"'),
                            response.data.index(b'id="merge-title"'))
         self.assertIn("script-src 'self'", response.headers["Content-Security-Policy"])
