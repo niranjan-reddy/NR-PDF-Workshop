@@ -3,6 +3,10 @@ NR PDF Workshop Proprietary Non-Commercial License, Version 1.0
 Copyright (c) NR (GitHub: niranjan-reddy). All rights reserved.
 Original repository: https://github.com/niranjan-reddy/NR-PDF-Workshop
 
+The End User License Agreement in build_windows/EULA.txt supplements this
+license. If the agreements conflict concerning permission to use, modify, or
+distribute the Software, this license controls.
+
 1. Scope and permission
 
 This license applies to NR PDF Workshop's original source code, application,
